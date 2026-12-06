@@ -22,9 +22,10 @@ text = "Visible even from a distance, the island is dominated by a sprawling com
 [[context_items]]
 name = "ruins1"
 text = "Before long the entrance passage opens up into a small room with dusty sandstone walls. It is lit mostly by a stream of sunlight that has found its way through the jagged path of some ancient cave-in of the roof. Another, smaller light source comes in the form of a regular wooden torch, its warm orange glow revealing the body (and web) of an arachnid figure who you can see is currently hunched over some documents that they are reading intently. The back wall of the room, next to where the researcher is perched, appears as though it's made of a different material."
+
 [[context_items.choices]]
-  text = "Look around the room"
-  goto_context = "ruins2"
+text = "Look around the room"
+goto_context = "ruins2"
 
 [[context_items]]
 name = "ruins2"

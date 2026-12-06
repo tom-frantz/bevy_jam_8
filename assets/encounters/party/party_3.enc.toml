@@ -1,0 +1,144 @@
+
+# arrival1
+[[context_items]]
+name = "arrival1"
+text = "Before even being able to make out the finer details of what lies atop the island, you feel it. A distant, thumping, rhythmic bassline. It's source becomes clearer after drifting closer, a multicoloured dancefloor shines and pulses in time to the music and the small crowd gathered on and around it. From it, both ends of a thin yet distinct path extend outward and wind their way around the island's perimeter."
+
+
+[[context_items.choices]]
+text = "Land quietly by the dancefloor"
+goto_context = "party1_good"
+[context_items.choices.requires_quest_state]
+island = "PARTY"
+required_state = "GoodComplete"
+
+[[context_items.choices]]
+text = "Land stealthily by the dancefloor"
+goto_context = "party1_bad"
+[context_items.choices.requires_quest_state]
+island = PARTY"
+required_state = "BadComplete"
+
+
+# arrival2
+[[context_items]]
+name = "party1_good"
+text = "While the music is still pumping and lights flashing, each and every dancer including Fungi are curled up on the dancefloor having a well needed snooze. Somebody even went and got them all blankets. A few meters away you see a low hanging cluster of glowing orbs hovering lazily. Some shifting movement from the treeline behind also catches your attention."
+
+
+# party1 choice 2/4 wisp
+[[context_items.choices]]
+text = "Examine the floating lights"
+goto_context = "wisp"
+
+# party1 choice 3/4 mushroom
+[[context_items.choices]]
+text = "Wander to the rustling treeline"
+goto_context = "mushroom"
+
+# party1 choice 4/4 map
+[[context_items.choices]]
+text = "Leave"
+[[context_items.choices.execute]]
+Leave = {}
+
+# arrival2
+[[context_items]]
+name = "party1_bad"
+text = "The music is bouncing as loud as ever. A few meters away you see a low hanging cluster of glowing orbs hovering lazily. Some shifting movement from the treeline behind also catches your attention. 
+
+You see Fungi towering above the crowd, dancing angrily. Must've found some more Fast Juice, but I better steer clear anyway."
+
+# party1 choice 2/4 wisp
+[[context_items.choices]]
+text = "Examine the floating lights"
+goto_context = "wisp"
+
+# party1 choice 3/4 mushroom
+[[context_items.choices]]
+text = "Wander to the rustling treeline"
+goto_context = "mushroom"
+
+# party1 choice 4/4 map
+[[context_items.choices]]
+text = "Leave"
+[[context_items.choices.execute]]
+Leave = {}
+
+# wisp
+[[context_items]]
+name = "wisp"
+text = "Now that you're closer, you see that the lights are individual specks of flame. You could probably collect them for your research"
+
+# GOOD
+# wisp choice 1/2 party1
+[[context_items.choices]]
+text = "Take some of the Will 'o Wisps"
+goto_context = "party1_good"
+[context_items.choices.requires_quest_state]
+island = PARTY"
+required_state = "GoodComplete"
+[[context_items.choices.execute]]
+AddItem="WillOWisps"
+
+# wisp choice 2/2 party1
+[[context_items.choices]]
+text = "Back"
+goto_context = "party1_good"
+[context_items.choices.requires_quest_state]
+island = PARTY"
+required_state = "GoodComplete"
+
+# BAD
+[[context_items.choices]]
+text = "Take some of the Will 'o Wisps"
+goto_context = "party1_bad"
+[context_items.choices.requires_quest_state]
+island = PARTY"
+required_state = "BadComplete"
+[[context_items.choices.execute]]
+AddItem="WillOWisps"
+
+# wisp choice 2/2 party1
+[[context_items.choices]]
+text = "Back"
+goto_context = "party1_good"
+[context_items.choices.requires_quest_state]
+island = PARTY"
+required_state = "BadComplete"
+
+
+# mushroom good
+[[context_items]]
+name = "mushroom_good"
+text = "You reach the treeline, and spot huddled behind a fallen log a small colony of once-ordinary mushrooms. They seem to be upset that the nearby party has been keeping them awake"
+
+# mushroom choice 1/2 party1
+[[context_items.choices]]
+text = "Harvest some of the Angry Mushrooms"
+goto_context = "party1_good"
+[[context_items.choices.execute]]
+AddItem="AngryMushrooms"
+
+# mushroom choice 2/2 party1
+[[context_items.choices]]
+text = "Back"
+goto_context = "party1_good"
+
+
+# mushroom bad
+[[context_items]]
+name = "mushroom_good"
+text = "You reach the treeline, and spot huddled behind a fallen log a small colony of once-ordinary mushrooms. They seem to be upset that the nearby party has been keeping them awake"
+
+# mushroom choice 1/2 party1
+[[context_items.choices]]
+text = "Harvest some of the Angry Mushrooms"
+goto_context = "party1_bad"
+[[context_items.choices.execute]]
+AddItem="AngryMushrooms"
+
+# mushroom choice 2/2 party1
+[[context_items.choices]]
+text = "Back"
+goto_context = "party1_bad"

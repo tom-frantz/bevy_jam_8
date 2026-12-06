@@ -1,19 +1,19 @@
-name = "World Tree"
-
-# arrival1
+# arrival2
 [[context_items]]
 name = "arrival1"
-text = "The first thing you notice is the enormous tree that dominates the center of the island. Its old, gnarled branches sprawl upward and outward, cradling some object or structure behind its autumn coloured leaves and multicoloured bark.  By the time you're close enough to land you can make out some additional details that had escaped your notice from the air: The object held aloft by its sturdiest boughs appears to be a model of the planet, shrunken to a fraction of its actual size but complete with real water for oceans and even clouds that drift an inch or two above the surface. Bringing your gaze downwards, you can also see a sizeable chunk has been hacked out of the side of the tree, amber sap oozing from the horrific wound."
+text = "The World Tree dominates the center of the island. Its old, gnarled branches sprawl upward and outward, cradling a model of the planet, shrunken to a fraction of its actual size behind its autumn coloured leaves and multicoloured bark. By the time you're close enough to land you can make out the real water oceans and drifting clouds of the miniature world"
 
 # arrival1 choice 1
 [[context_items.choices]]
-text = "continue..."
+text = "Land at the island"
 goto_context = "arrival2"
 
-# arrival2
+
 [[context_items]]
 name = "arrival2"
-text = "The most notable feature of the tree, however, is the large face that despite looking as if it is carved into the bark itself actually shifts slowly, its eyes following you as you touch down in a small clearing before it. Besides the looming tower of wood and leaf, the clearing contains a pristine pond filled with a shimmering liquid too lustrous to be normal water. On the other side, a shimmering patch of red catches your eye."
+text = "You stand in the center of the island before the World Tree. From here you can clearly make out the large face of the ancient being as well as the grisly wound on its side that oozes amber sap.
+
+Besides the looming tower of wood and leaf, the clearing contains a pristine pond filled with a shimmering liquid too lustrous to be normal water that seems to be occupied by non-shimmering frogs exactly as lustrous as to be normal. On the other side, a shimmering patch of red catches your eye."
 
 # arrival2 choice 1
 [[context_items.choices]]
@@ -33,41 +33,34 @@ goto_context = "berry"
 # arrival2 choice 4
 [[context_items.choices]]
 text = "Leave"
-goto_context = "map"
-
-# tree_questgive1
-[[context_items]]
-name = "tree_questgive1"
-text = "<g>'Greetings... Young traveler..'<g> groans from the tree with a voice like the deep rustling of branches in a storm, <g>'Apologies, it has been some time since I've spoken with another. I am the World Tree. Tell me, what brings one such as yourself to my lonely oasis?'<g>"
-
-# tree_questgive1 choice 1
-[[context_items.choices]]
-text = "Introduce yourself"
-goto_context = "tree_questgive2"
-
-# tree_questgive2
-[[context_items]]
-name = "tree_questgive2"
-text = "<g>'An alchemist you say?'<g> The World Tree looks at you with some surprise. <g>'It has been quite some time since I last met one of your fellow practioners, though you seem already to be markedly more... polite'<g> the tree remarks, its trunk shuddering slightly from the wound on its side. "
-
-# tree_questgive2 choice 1
-[[context_items.choices]]
-text = "'An alchemist did that to you?'"
-goto_context = "tree_questgive3"
+[[context_items.choices.execute]]
+Leave = {}
 
 # tree_questgive3
 [[context_items]]
-name = "tree_questgive3"
-text = "<g>'Indeed, a long time ago. They believed my blood to have powerful alchemical properties'<g> the tree says, narrowing its eyes at you ever so slightly '<g>though I know not whether this is true. Regardless, you seem to be a different sort. If you were able to help me, I would offer you a sample of my sap should you wish. While I do not know what effects it may have, I have lived long enough to know a gift freely given will often serve one better than that taken by force.'<g>"
+name = "tree_questgive1"
+text = "<g>'You have returned. Pray, have you devised a way to heal my wound?'<g>"
 
 # tree_questgive3 choice 1
 [[context_items.choices]]
 text = "Give the tree the medicine"
-goto_context = "tree_questcomplete1"
+goto_context = "tree_questcomplete"
 [context_items.choices.requires]
 alt_text= "(I need something to heal the tree)"
-# TODO: tree_medicine
-req_items= ["Heliopal"]
+req_items= ["TreeMedicine"]
+[[context_items.choices.execute]]
+AddItem="WorldTreeBlood"
+[[context_items.choices.execute]]
+MarkQuest="GoodComplete"
+
+# tree_questgive3 choice 1
+[[context_items.choices]]
+text = "You don't need to listen to some tree! Take that blood!"
+goto_context = "tree_questskip"
+[[context_items.choices.execute]]
+AddItem="TaintedWorldTreeBlood"
+[[context_items.choices.execute]]
+MarkQuest="BadComplete"
 
 # tree_questgive3 choice 2
 [[context_items.choices]]
@@ -77,17 +70,23 @@ goto_context = "arrival2"
 # pond
 [[context_items]]
 name = "pond"
-text = "You stand by the banks of the glittering oasis. The crystalline water glints in the sunlight"
+text = "You stand by the banks of the glittering oasis. The crystalline water glints in the sunlight, and the many frogs hop happily to and fro"
 
 # pond choice 1
 [[context_items.choices]]
 text = "Take some Crystal Water"
 goto_context = "arrival2"
 [[context_items.choices.execute]]
-# TODO: crystal water
-AddItem="Mushroom"
+AddItem="CrystalWater"
 
 # pond choice 2
+[[context_items.choices]]
+text = "Scoop up some frog slime"
+goto_context = "arrival2"
+[[context_items.choices.execute]]
+AddItem="FrogSlime"
+
+# pond choice 3
 [[context_items.choices]]
 text = "Back"
 goto_context = "arrival2"
@@ -108,3 +107,22 @@ AddItem="Struby"
 [[context_items.choices]]
 text = "Back"
 goto_context = "arrival2"
+
+
+[[context_items]]
+name = "tree_questcompletey"
+text = "You show the medicine to the tree, and with its permission approach its towering trunk. Immediately after pouring the liquid across the wound, the surrounding sections begin to close up and around around the missing chunk until it is entirely replaced by the same unusual multicoloured bark. You step away and see a high branch bending its way towards you gently, a large drop of amber blood pooled at its tip. <g>'Thank you for your aid. This boon I offer you freely'<g>. "
+
+[[context_items.choices]]
+text = "Thank the tree, bottle the blood and take your leave"
+[[context_items.choices.execute]]
+Leave = {}
+
+[[context_items]]
+name = "tree_questskip"
+text = "You step forward confidently, ignoring the World Tree's reproachful gaze. <g>'I believed you to be different,'<g> it begins as you start to scoop the foul smelling sap into a bottle <g>'but it seems you are the same as those who came before after all.'<g> The tree makes no attempt to stop you beyond its harsh rebuke, which somehow fills you with more dread than if you'd had to fight through whirling branches to claim your prize. You return to your broom, the feeling of enormous watchful eyes boring a hole into your back."
+
+[[context_items.choices]]
+text = "Shake it off and head back"
+[[context_items.choices.execute]]
+Leave = {}

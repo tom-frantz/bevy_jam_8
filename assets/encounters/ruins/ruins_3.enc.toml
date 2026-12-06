@@ -1,54 +1,131 @@
+
 name = "Remote Ruins"
 
+
+# arrival1
 [[context_items]]
-name = "enter_first"
-text = "<r>Within<r> <o>the<o> <m>crumbling<m> <g>stone<g> <y>structure<y> <n>you<n> <p>see<p> a lone <m>researcher<m> poring over some documents in the corner. The far wall is adorned with a damaged stone relief and lit from below by a soft glow"
-  [[context_items.choices]]
-  text = "Approach the researcher"
-  goto_context = "researcher_questgive"
+name = "arrival1"
+text = "Visible even from a distance, the island is dominated by a sprawling compound of ancient ruins. Near the base of one of the pyramid shaped structures you can see the entranceway to the section you found earlier."
+
+
+[[context_items.choices]]
+text = "Return to the dusty sandstone chamber"
+goto_context = "ruins2_good"
+[context_items.choices.requires_quest_state]
+island = "RUINS"
+required_state = "GoodComplete"
+
+[[context_items.choices]]
+text = "Return to the dusty sandstone chamber"
+goto_context = "ruins2_bad"
+[context_items.choices.requires_quest_state]
+island = "RUINS"
+required_state = "BadComplete"
+
+
+# GOOD
+
+
+[[context_items]]
+name = "ruins2_good"
+text = "You enter and see the arachnid researcher, still poring over their documents in the corner. You find your gaze wandering to the darkest and brightest sections of the room: Where the sunbeam hits the ground and a far-off corner where said light does not reach and darkness seems to swallow the surrounding area in an unnatural way. A hole in the back wall beside the researcher reveals the rest of the chamber, the original structure surrounding it remains miraculously undamaged.
+
+As you walk in, the researcher glances up and gives you a friendly wave. Humming happily, they bury their many eyes back into a thick tome."
+
+
 
   [[context_items.choices]]
-  text = "Examine the far wall"
-  goto_context = "ruins_wall"
+  text = "Examine the sunbeam"
+  goto_context = "stopsand_good"
   
+
+  [[context_items.choices]]
+  text = "Check out the dark corner"
+  goto_context = "lumino_good"
+
+
+
   [[context_items.choices]]
   text = "Leave"
   [[context_items.choices.execute]]
   Leave = {}
 
-[[context_items]]
-name = "researcher_questgive"
-text = """As you approach the researcher glances up at you with a slightly startled look. <r>’Oh my, a visitor! I’m sorry, I must’ve been so absorbed in my work that I didn’t see you come in. These ruins are fascinating, aren’t they?’<r>. They lean forward excitedly as they continue:  <r>’My working hypothesis is that they were built as a place of worship by an ancient civilisation. The stonework in the undamaged sections is so precise, their tools must have been far more advanced than any we can produce today!’<r>
-
-The researcher, now only a few inches away from your face seems to catch themselves, taking a quick step back and nervously dusting their clothes with their hands. <r>’…Ah, but I’ve gotten ahead of myself. My research has hit a proverbial and literal brick wall recently, so without any more hard data my theories are running a little wild. Say, now that I get a better look at you, those are alchemist's tools, right? I can’t explore further until I can breach this wall behind me. If you can help me out, I’ll share my research and let you take anything with unique alchemical properties, uh, assuming they have no archeological value of course! And lest you worry, this wall isn’t part of the original structure, my guess is that it’s barely a hundred years old… But that is to say, would you lend me a hand?’<r>"""
-  [[context_items.choices]]
-  text = "‘Sure!’"
-  goto_context = "researcher_questaccept"
-
-  [[context_items.choices]]
-  text = "‘Uh.. I’ll think about it’"
-  goto_context = "researcher_questaccept"
-
 
 [[context_items]]
-name = "researcher_questaccept"
-text = "<r>’Thank you! Take your time, I still have some texts to decipher for now. Just bring it by once it’s ready.<r>’"
-  [[context_items.choices]]
-  text = "Return"
-  goto_context = "enter_accepted"
+name = "stopsand_good"
+text = "You follow the sunbeam's path from the roof to the floor where it hits a thin trickle of sand pouring down from the stones above... Or not? The sand isn't actually moving and is instead suspended motionless within the air"
+
+[[context_items.choices]]
+text = "Take some Stopsand"
+goto_context = "ruins2_good"
+
+[[context_items.choices]]
+text = "Back"
+goto_context = "ruins2_good"
 
 [[context_items]]
-name = "ruins_wall"
-text = "You approach the wall. The stone relief appears to be depicting an object of worship, although it’s too damaged to make out more than a roughly circular shape. Bursting from a crack in the stone foundation, a curious vine has climbed its way up the wall and small pinpricks of light within the plant’s flowers illuminate the surrounding area in a soft light"
+name = "lumino_good"
+text = "In the darkened corner you find a few crystalline objects scattered about. As you inspect them more closely you see that they actually seem seem to dim the surrounding light, together causing the unnatural shadow."
+
+[[context_items.choices]]
+text = "Take the Truant Lumino"
+goto_context = "ruins2_good"
+
+[[context_items.choices]]
+text = "Back"
+goto_context = "ruins2_good"
+
+
+
+# BAD
+
+
+
+[[context_items]]
+name = "ruins2_bad"
+text = "Regretting your prior act of theft a little now that you need to return, you enter the chamber. The researcher is still here, and upon seeing you lets out a loud <r>'tsk'<r> that echoes throughout the quiet room and makes you flinch. Fortunately, they seem to be pointedly ignoring you otherwise. 
+
+You find your gaze wandering to the darkest and brightest sections of the room: Where the sunbeam hits the ground and a far-off corner where said light does not reach and darkness seems to swallow the surrounding area in an unnatural way. A hole in the back wall beside the researcher reveals the rest of the chamber, the original structure surrounding it remains miraculously undamaged."
+
+
+
   [[context_items.choices]]
-  text = "Take a few of the flowers"
-  goto_context = "pickup_heliopals"
+  text = "Examine the sunbeam"
+  goto_context = "stopsand_bad"
+  
+
+  [[context_items.choices]]
+  text = "Check out the dark corner"
+  goto_context = "lumino_bad"
+
+
+
+  [[context_items.choices]]
+  text = "Leave"
   [[context_items.choices.execute]]
-  AddItem="Heliopal"
+  Leave = {}
+
 
 [[context_items]]
-name = "pickup_heliopals"
-text = "You carefully remove a few of the flowers and stow them away"
-  [[context_items.choices]]
-  text = "Return"
-  goto_context = "enter_first"
+name = "stopsand_bad"
+text = "You follow the sunbeam's path from the roof to the floor where it hits a thin trickle of sand pouring down from the stones above... Or not? The sand isn't actually moving and is instead suspended motionless within the air"
+
+[[context_items.choices]]
+text = "Take some Stopsand"
+goto_context = "ruins2_bad"
+
+[[context_items.choices]]
+text = "Back"
+goto_context = "ruins2_bad"
+
+[[context_items]]
+name = "lumino_bad"
+text = "In the darkened corner you find a few crystalline objects scattered about. As you inspect them more closely you see that they actually seem seem to dim the surrounding light, together causing the unnatural shadow."
+
+[[context_items.choices]]
+text = "Take the Truant Lumino"
+goto_context = "ruins2_bad"
+
+[[context_items.choices]]
+text = "Back"
+goto_context = "ruins2_bad"
