@@ -33,7 +33,6 @@ use crate::{
 mod crafting;
 mod encounters;
 mod fader;
-mod nights;
 mod world_map;
 
 mod asset_helpers;
@@ -58,7 +57,6 @@ impl Plugin for JamPlugin {
             set_default_font,
             crafting::CraftingPlugin,
             encounters::EncounterPlugin,
-            nights::NightsPlugin,
             fader::FaderPlugin,
             world_map::WorldMapPlugin,
             draggable::DraggablePlugin,
@@ -120,7 +118,6 @@ enum InGameScreen {
     #[default]
     WorldMap,
     Encounter,
-    NightTime,
     Crafting,
 }
 
@@ -186,9 +183,11 @@ fn spawn_ui_overlay(mut commands: Commands) {
 fn debug_start_game(
     mut app_state: ResMut<NextState<AppState>>,
     mut ingame_state: ResMut<NextState<InGameScreen>>,
+    mut player_loc: ResMut<NextState<PlayerLocation>>,
 ) {
     app_state.set(AppState::InGame);
-    ingame_state.set(InGameScreen::WorldMap);
+    ingame_state.set(InGameScreen::Encounter);
+    player_loc.set(PlayerLocation::Island(Islands::TUTORIAL));
 }
 
 #[derive(SubStates, Clone, PartialEq, Eq, Hash, Debug, Default)]

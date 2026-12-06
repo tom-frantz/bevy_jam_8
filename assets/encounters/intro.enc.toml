@@ -33,7 +33,7 @@ goto_context = "intro3"
 # intro1
 [[context_items]]
 name = "intro3"
-text = "You wait and watch the grave for a few moments, before an unmistakeable wisp of purple energy rises upward and around the headstone, resolving itself into a face that locks eyes with you. <p>'A fellow alchemist in these parts! It has been quite some time...'<p> you startle backwards at the sight of the apparition, before hastily composing yourself, <m>'Well, an apprentice for now, but yes'<m> you reply. The ghost smiles, a slight glint in its eye. I forget my manners, when I lived I was known as Doug Skullery, it's a pleasure to meet you. Say, if you were able to gather some items for a ritual to give me a new body I would happily take you on as an apprentice.'<p> You can hardly believe your luck!"
+text = "You wait and watch the grave for a few moments, before an unmistakeable wisp of purple energy rises upward and around the headstone, resolving itself into a face that locks eyes with you. <p>'A fellow alchemist in these parts! It has been quite some time...'<p> you startle backwards at the sight of the apparition, before hastily composing yourself, <m>'Well, an apprentice for now, but yes'<m> you reply. The ghost smiles, a slight glint in its eye. <p>I forget my manners, when I lived I was known as Doug Skullery, it's a pleasure to meet you. Say, if you were able to gather some items for a ritual to give me a new body I would happily take you on as an apprentice.'<p> You can hardly believe your luck!"
 
 
 [[context_items.choices]]
@@ -64,9 +64,8 @@ goto_context = "intro6"
 
 [[context_items]]
 name = "intro6"
-text = """<p>'All alchemical crafting works by extracting the underlying <p><o>aspects<o><p> of alchemically potent objects and recombining them to form new creations in one fell swoop. We perform this operation using a <p><o>philosopher's stone<p><o> as a focus.'<p>
-
-<p>'The first step is to select your <p><o>ingredients<o><p>, the types of things you can find just scattered about the world, and lay them out around the focus. Next, trace a line from the philosopher's stone through each ingredient and then back into itself to close the arcane loop. The order of your ingredients doesn't matter. Depending on the number and aspects of ingredients, you can create powerful tools to help you.'<p>"""
+text = """<p>'All alchemical crafting works by extracting the underlying <p><o>aspects<o><p> of alchemically potent objects and recombining them to form new creations in one fell swoop. We perform this operation using a <p><o>philosopher's stone<o><p> as a focus.'
+'The first step is to select your <p><o>ingredients<o><p>, the types of things you can find just scattered about the world, and lay them out around the focus. Next, trace a line from the philosopher's stone through each ingredient and then back into itself to close the arcane loop. The order of your ingredients doesn't matter. Depending on the number and aspects of ingredients, you can create powerful tools to help you.'<p>"""
 
 
 [[context_items.choices]]

@@ -165,6 +165,13 @@ fn load_assets(mut encounters: ResMut<Encounters>, asset_server: Res<AssetServer
         .map(|n| asset_server.load(format!("encounters/endings/ending_{n}.enc.toml")))
         .collect();
 
+    // load tutorial
+    let path = "encounters/intro.enc.toml";
+    encounters.handles.insert(
+        (Islands::TUTORIAL, QuestProgress::NotStarted),
+        asset_server.load(path),
+    );
+
     // load night
     let path = "encounters/night.enc.toml";
     encounters.handles.insert(
