@@ -173,11 +173,12 @@ fn load_assets(mut encounters: ResMut<Encounters>, asset_server: Res<AssetServer
     );
 
     // load night
-    let path = "encounters/night.enc.toml";
-    encounters.handles.insert(
-        (Islands::NIGHT, QuestProgress::NotStarted),
-        asset_server.load(path),
-    );
+    for progress in [QuestProgress::NotStarted, QuestProgress::Started] {
+        let path = format!("encounters/night_{}.enc.toml", progress.file_suffix());
+        encounters
+            .handles
+            .insert((Islands::NIGHT, progress), asset_server.load(path));
+    }
 
     // load island 1
     for progress in [

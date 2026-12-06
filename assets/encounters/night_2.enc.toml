@@ -1,0 +1,258 @@
+name = "Night - Philosopher's Grave"
+
+# Opening Scene
+[[context_items]]
+name = "night"
+text = """As the sun settles beyond the horizon, the myriad stars above shimmer into view like sequiens on a brilliant black dress. Exhaused from your travel you ride you broom back to the island cabin by the cliffs.
+After a delicious dinner, you venture out to the tombstone overlooking the sea and settle beside a warm campfire. The purple spirit of the alchemist rises from the grave, content to share in your company"""
+
+# moon quest 
+[[context_items.choices]]
+text = "Ask the alchemist about the moon"
+goto_context = "moon_not_started"
+[context_items.choices.requires_quest_state]
+island = "MOON"
+required_state = "NotStarted"
+
+[[context_items.choices]]
+text = "Look up at the moon and think of the crab"
+goto_context = "moon_started"
+[context_items.choices.requires_quest_state]
+island = "MOON"
+required_state = "Started"
+
+[[context_items.choices]]
+text = "Wonder if the crab is happy"
+goto_context = "moon_good_complete"
+[context_items.choices.requires_quest_state]
+island = "MOON"
+required_state = "GoodComplete"
+
+[[context_items.choices]]
+text = "Wonder about how much you ruined the poor crab's life"
+goto_context = "moon_bad_complete"
+[context_items.choices.requires_quest_state]
+island = "MOON"
+required_state = "BadComplete"
+
+# tree quest 
+[[context_items.choices]]
+text = "Ask the alchemist about the island covered in forest"
+goto_context = "tree_not_started"
+[context_items.choices.requires_quest_state]
+island = "TREE"
+required_state = "NotStarted"
+
+[[context_items.choices]]
+text = "Ask if there is a way to heal the World Tree"
+goto_context = "tree_started"
+[context_items.choices.requires_quest_state]
+island = "TREE"
+required_state = "Started"
+
+[[context_items.choices]]
+text = "Show the Alchemist the world tree blood"
+goto_context = "tree_good_complete"
+[context_items.choices.requires_quest_state]
+island = "TREE"
+required_state = "GoodComplete"
+
+[[context_items.choices]]
+text = "Show the Alchemist the world tree blood you stole."
+goto_context = "tree_bad_complete"
+[context_items.choices.requires_quest_state]
+island = "TREE"
+required_state = "BadComplete"
+
+# ruins quest 
+[[context_items.choices]]
+text = "Ask the alchemist about the uninhabited looking island"
+goto_context = "ruins_not_started"
+[context_items.choices.requires_quest_state]
+island = "RUINS"
+required_state = "NotStarted"
+
+[[context_items.choices]]
+text = "Ask if there is a way to get past a stone wall"
+goto_context = "ruins_started"
+[context_items.choices.requires_quest_state]
+island = "RUINS"
+required_state = "Started"
+
+[[context_items.choices]]
+text = "Show the Alchemist the ancient notes"
+goto_context = "ruins_good_complete"
+[context_items.choices.requires_quest_state]
+island = "RUINS"
+required_state = "GoodComplete"
+
+[[context_items.choices]]
+text = "Show the Alchemist the researcher's notes"
+goto_context = "ruins_bad_complete"
+[context_items.choices.requires_quest_state]
+island = "RUINS"
+required_state = "BadComplete"
+
+# party quest 
+[[context_items.choices]]
+text = "Ask the alchemist about the island with the loud music coming from it"
+goto_context = "party_not_started"
+[context_items.choices.requires_quest_state]
+island = "PARTY"
+required_state = "NotStarted"
+
+[[context_items.choices]]
+text = "Tell the Alchemist that you need to win a race against a Fungi"
+goto_context = "party_started"
+[context_items.choices.requires_quest_state]
+island = "PARTY"
+required_state = "Started"
+
+[[context_items.choices]]
+text = "Show the Alchemist the crystalized effort"
+goto_context = "party_good_complete"
+[context_items.choices.requires_quest_state]
+island = "PARTY"
+required_state = "GoodComplete"
+
+[[context_items.choices]]
+text = "Show the Alchemist the fast juice"
+goto_context = "party_bad_complete"
+[context_items.choices.requires_quest_state]
+island = "PARTY"
+required_state = "BadComplete"
+
+[[context_items.choices]]
+text = "Go to sleep"
+[[context_items.choices.execute]]
+Leave = {}
+
+# moon quest not started
+[[context_items]]
+name = "moon_not_started"
+text = "PLACEHOLDER I've heard a really dope crab lives on the moon"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# moon quest started
+[[context_items]]
+name = "moon_started"
+text = "PLACEHOLDER Sounds like you want to craft a MAGIC LENS"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# moon quest good complete
+[[context_items]]
+name = "moon_good_complete"
+text = "PLACEHOLDER The crab is happy, was it worth all the effort though?"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# moon quest bad complete
+[[context_items]]
+name = "moon_bad_complete"
+text = "PLACEHOLDER Well done! Don't worry about murder, it's all good!"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# tree quest not started
+[[context_items]]
+name = "tree_not_started"
+text = "PLACEHOLDER The world tree, a powerful being lives there. It's blood is a powerful reagant"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# tree quest started
+[[context_items]]
+name = "tree_started"
+text = "PLACEHOLDER Heal the tree? Doesn't sounds worth the trouble, maybe some TREE MEDICINE?"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# tree quest good complete
+[[context_items]]
+name = "tree_good_complete"
+text = "PLACEHOLDER Excellent"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# tree quest bad complete
+[[context_items]]
+name = "tree_bad_complete"
+text = "PLACEHOLDER Well done!"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+
+# ruins quest not started
+[[context_items]]
+name = "ruins_not_started"
+text = "PLACEHOLDER I heard that on that island lie the ruins of an ancient civilization. Who know's what powerful ingrediants can be found there"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# ruins quest started
+[[context_items]]
+name = "ruins_started"
+text = "PLACEHOLDER Some kind of explosive? Perhaps a BOOM BOTTLE?"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# ruins quest good complete
+[[context_items]]
+name = "ruins_good_complete"
+text = "PLACEHOLDER Excellent"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# ruins quest bad complete
+[[context_items]]
+name = "ruins_bad_complete"
+text = "PLACEHOLDER Excellent work, without his notes the research will not rival us!"
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# party quest not started
+[[context_items]]
+name = "party_not_started"
+text = "PLACEHOLDER There is a sick rave going on there I heard."
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# party quest started
+[[context_items]]
+name = "party_started"
+text = "PLACEHOLDER You need to race him? If I were you I'd snatch what you can off him and leave. If you really want to race him you'll need some way to slow him down. Maybe SLEEP CLOUD?"
+
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# party quest good complete
+[[context_items]]
+name = "party_good_complete"
+text = "PLACEHOLDER This will do I suppose."
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"
+
+# party quest bad complete
+[[context_items]]
+name = "party_bad_complete"
+text = "PLACEHOLDER You made the right choice, no point wasting time racing him anyway."
+[[context_items.choices]]
+text = "continue..."
+goto_context = "night"

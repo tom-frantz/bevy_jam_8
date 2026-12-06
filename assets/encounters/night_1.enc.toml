@@ -1,0 +1,14 @@
+name = "Philosopher's Grave"
+
+# Opening Scene
+[[context_items]]
+name = "night"
+text = "You let out a yawn as you realise you've spent the whole evening talking to the alchemist."
+
+# moon quest 
+[[context_items.choices]]
+text = "Head to cabin and get some rest before starting your adventure!"
+[[context_items.choices.execute]]
+MarkQuest = "Started"
+[[context_items.choices.execute]]
+Leave = {}
